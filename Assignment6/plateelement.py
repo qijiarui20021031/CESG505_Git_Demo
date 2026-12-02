@@ -68,13 +68,16 @@ class PlateElement(object):
 
         # compute dual vectors
         H = np.linalg.inv(G)
-        h1 = H[0][0] * self.g1 + H[0][1] * self.g2
-        h2 = H[1][0] * self.g1 + H[1][1] * self.g2
+        self.h1 = H[0][0] * self.g1 + H[0][1] * self.g2
+        self.h2 = H[1][0] * self.g1 + H[1][1] * self.g2
 
-        self.B1 = np.array([[h1[0],0.0],[0.0,h1[1]],[h1[1],h1[0]]])
-        self.B2 = np.array([[h2[0],0.0],[0.0,h2[1]],[h2[1],h2[0]]])
+        self.B1 = np.array([[self.h1[0],0.0],[0.0,self.h1[1]],[self.h1[1],self.h1[0]]])
+        self.B2 = np.array([[self.h2[0],0.0],[0.0,self.h2[1]],[self.h2[1],self.h2[0]]])
 
-    def setDisp(self, U1, U2, U3):
+    def setDisp(self, U1=None, U2=None, U3=None):
+        U1 = np.zeros(2) if U1 is None else np.asarray(U1, dtype=float)
+        U2 = np.zeros(2) if U2 is None else np.asarray(U2, dtype=float)
+        U3 = np.zeros(2) if U3 is None else np.asarray(U3, dtype=float)
         strain =  self.B1 @ (U1 - U3)
         strain += self.B2 @ (U2 - U3)
         self.stress = self.C @ strain
