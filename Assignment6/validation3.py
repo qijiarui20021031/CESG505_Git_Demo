@@ -3,33 +3,47 @@ HOW TO run this test:
 
 From the command line:
     execute
-    $ python -m unittest -v validation2.py
+    $ python -m unittest -v validation3.py
 
     You may need to execute python3 (or python3.exe on Windows)
 
 From PyCharm:
-    1) under menu item "Run" select "Run" to run validation2 once
+    1) under menu item "Run" select "Run" to run validation3 once
     2) under menu item "Run" select "Edit configuration"
     3) in the "Parameters" field, enter -v
     4) run again in PyCharm
 """
 
+import os
 import unittest
+import numpy as np
 
-from plateelement import *
+from plateelement import PlateElement
+
 
 class TestPlateElement(unittest.TestCase):
 
     def setUp(self):
-        # define sample values
-        f = open('examples.csv','r')
-
-        # you need to read and organize the test cases
+        csv_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'examples.csv')
         self.tests = []
-        for line in f:
-            pass   # ... THIS IS YOUR JOB
-
-        f.close()
+        with open(csv_path, 'r') as f:
+            for line in f:
+                line = line.strip()
+                if not line:
+                    continue
+                vals = [float(x) for x in line.split(',')]
+                self.tests.append({
+                    'X1': np.array(vals[0:2]),
+                    'X2': np.array(vals[2:4]),
+                    'X3': np.array(vals[4:6]),
+                    'params': {'E': vals[6], 'nu': vals[7]},
+                    'U1': np.array(vals[8:10]),
+                    'U2': np.array(vals[10:12]),
+                    'U3': np.array(vals[12:14]),
+                    'F1': np.array(vals[14:16]),
+                    'F2': np.array(vals[16:18]),
+                    'F3': np.array(vals[18:20]),
+                })
 
     def test_F1(self):
         # your job to implement this test
@@ -42,6 +56,7 @@ class TestPlateElement(unittest.TestCase):
     def test_F3(self):
         # your job to implement this test
         raise NotImplementedError
+
 
 if __name__ == '__main__':
     unittest.main()
