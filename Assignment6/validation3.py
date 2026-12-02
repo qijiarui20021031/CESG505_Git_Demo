@@ -68,8 +68,15 @@ class TestPlateElement(unittest.TestCase):
             self.assertAlmostEqual(el.getF2()[1], 0.0)
 
     def test_F3(self):
-        # your job to implement this test
-        raise NotImplementedError
+        for case in self.tests:
+            el = PlateElement(case['X1'], case['X2'], case['X3'], case['params'])
+            el.setDisp(case['U1'], case['U2'], case['U3'])
+            F3 = el.getF3()
+            self.assertAlmostEqual(F3[0], case['F3'][0])
+            self.assertAlmostEqual(F3[1], case['F3'][1])
+            el.setDisp()
+            self.assertAlmostEqual(el.getF3()[0], 0.0)
+            self.assertAlmostEqual(el.getF3()[1], 0.0)
 
 
 if __name__ == '__main__':
